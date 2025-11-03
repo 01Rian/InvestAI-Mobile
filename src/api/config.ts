@@ -5,7 +5,6 @@ const DEV_IP = "192.168.1.10";
 const DEV_PORT = 3000;
 
 const ANDROID = Platform.OS === "android";
-const IOS = Platform.OS === "ios";
 
 /**
  * Configuração da API
@@ -18,8 +17,6 @@ const IOS = Platform.OS === "ios";
  */
 export const getApiBaseUrl = (): string => {
   if (ANDROID) return `http://10.0.2.2:${DEV_PORT}`;
-
-  if (IOS) return `http://localhost:${DEV_PORT}`;
 
   return `http://localhost:${DEV_PORT}`;
 };
