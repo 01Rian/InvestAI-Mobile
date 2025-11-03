@@ -1,50 +1,75 @@
-# Welcome to your Expo app 👋
+# InvestAI (Expo)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Este repositório contém um app criado com Expo (gerado por `create-expo-app`). Aqui estão instruções rápidas para começar a desenvolver localmente no Windows (PowerShell) e um resumo útil do projeto.
 
-## Get started
+## Pré-requisitos
 
-1. Install dependencies
+- Node.js (versão LTS recomendada)
+- npm (vem com Node)
+- Expo CLI não é estritamente necessário (usamos `npx expo`), mas você pode instalar globalmente: `npm install -g expo-cli` (opcional)
 
-   ```bash
-   npm install
-   ```
+## Instalar dependências
 
-2. Start the app
+Abra um terminal na raiz do projeto e rode:
 
-   ```bash
-   npx expo start
-   ```
+```powershell
+npm install
+```
 
-In the output, you'll find options to open the app in a
+Se precisar adicionar uma dependência: `npm install <pacote>`.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Iniciar o app (desenvolvimento)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+No PowerShell, execute:
 
-## Get a fresh project
+```powershell
+npx expo start
+```
 
-When you're ready, run:
+O servidor de desenvolvimento do Expo abrirá um painel com opções para executar o app em:
 
-```bash
+- Development build (build de desenvolvimento)
+- Emulador Android (Android Studio)
+- Simulador iOS (macOS)
+- Expo Go (aplicativo móvel)
+
+> Observação: em Windows, a opção iOS só está disponível se você usar um macOS remoto ou CI que ofereça simulação iOS.
+
+## Comandos úteis
+
+- Reiniciar o app para o estado inicial:
+
+```powershell
 npm run reset-project
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+- Iniciar o Metro/Expo sem abrir o navegador:
 
-## Learn more
+```powershell
+npx expo start --no-dev --minify
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Estrutura do projeto (resumo)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Principais pastas e arquivos:
 
-## Join the community
+- `app/` - Código do aplicativo (file-based routing do Expo)
+- `src/` - Código fonte (componentes, telas, hooks, api, store)
+  - `src/api/` - chamadas de API e clientes
+  - `src/components/` - componentes reutilizáveis
+  - `src/screens/` - telas principais
+  - `src/store/` - redux slices / store
+- `assets/` - imagens e recursos estáticos
+- `package.json` - scripts e dependências
 
-Join our community of developers creating universal apps.
+Você pode começar editando arquivos dentro de `app/` e `src/`.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Dicas rápidas
+
+- Ao adicionar novas dependências nativas (expo prebuild / config plugins), siga a documentação do Expo.
+- Use a árvore de navegação em `app/` para ver as rotas já configuradas.
+
+## Recursos
+
+- Expo: https://expo.dev
+- Documentação do Router do Expo: https://docs.expo.dev/router/introduction/
